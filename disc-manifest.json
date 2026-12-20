@@ -1,0 +1,25 @@
+{
+  "title": "Metal Gear Solid HD Collection",
+  "title_id": "4B4E0840",
+  "version": "0.0.0.4",
+  "discs": {
+    "1": {
+      "media_id": "34C740C3",
+      "executables": {
+        "default.xex": "c827e420d7a0d6b662418e57dc5842dfdf79743335f1596374c58619c4856911",
+        "mgs2.xex": "f0c87b56e5699a9a23fa69011afc0d1705735daa546c2f956e47f4163292aaec",
+        "mgs3.xex": "c583d7273d8cc93036423f593d299b5620323462b8e03aa5d2dbcba8c1ab465d",
+        "mgs3/mg1.xex": "7943a771deb9439cecfd1014c8569c7b867a18c927839f39e34a0753d70508e9",
+        "mgs3/mg2.xex": "3cd44077a73789aba03afe4082656592d66e7cabd42bd4202316da8eec453090"
+      }
+    },
+    "2": {
+      "title_id": "4B4E083C",
+      "media_id": "64B881AA",
+      "version": "0.0.0.9",
+      "executables": {
+        "default.xex": "b6b0b5ebad34ce96ca967b3426d9388aa926bd9c833c93cfdc03160c2729cf2f"
+      }
+    }
+  }
+}

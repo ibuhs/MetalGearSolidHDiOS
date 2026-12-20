@@ -1,0 +1,30 @@
+# Metal Gear Solid 2: Sons of Liberty (disc 1 mgs2.xex).
+template_dir = "templates"
+
+[project]
+name = "mgs2"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/mgs2.xex"
+out_directory_path = "generated/mgs2"
+# C runtime setjmp/longjmp, found by their register save and restore
+# (std r13,152(r3) / ld r13,152(...)); longjmp sits before setjmp.
+setjmp_address = 0x828897C0
+longjmp_address = 0x828894A0
+
+# XAPI fibers. SwitchToFiber is a "b" into a hand-written context switch (saves r1, r14-r31, CR, LR,
+# f14-f31 into the fiber at KTHREAD+0x164), which a recompiled program cannot run, so all five
+# routines go native. GetCurrentFiber only reads KTHREAD+0x164 and stays translated.
+[shim]
+ConvertThreadToFiber = 0x82162AB0
+ConvertFiberToThread = 0x82162B40
+CreateFiber = 0x82162B90
+DeleteFiber = 0x82162C70
+SwitchToFiber = 0x82162CD0
+
+[vector_math]
+# Exact results for vexptefp: the default wraps around for very small ones and can play a
+# silenced sound at full volume.
+vexptefp = "exact"

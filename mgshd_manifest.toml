@@ -1,0 +1,20 @@
+# The collection menu (disc 1 default.xex).
+template_dir = "templates"
+
+[project]
+name = "mgshd"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+# C runtime setjmp/longjmp, found by their register save and restore
+# (std r13,152(r3) / ld r13,152(...)); longjmp sits before setjmp.
+setjmp_address = 0x8218A910
+longjmp_address = 0x8218A5F0
+
+[vector_math]
+# Exact results for vexptefp: the default wraps around for very small ones and can play a
+# silenced sound at full volume.
+vexptefp = "exact"

@@ -1,0 +1,20 @@
+# Metal Gear Solid: Peace Walker (disc 2 default.xex, title 4B4E083C).
+template_dir = "templates"
+
+[project]
+name = "mgspw"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/disc2/default.xex"
+out_directory_path = "generated/mgspw"
+# C runtime setjmp/longjmp, found by their register save and restore
+# (std r13,152(r3) / ld r13,152(...)); longjmp sits before setjmp.
+setjmp_address = 0x831BDFE0
+longjmp_address = 0x831BDCC0
+
+[vector_math]
+# Exact results for vexptefp: the default wraps around for very small ones and can play a
+# silenced sound at full volume.
+vexptefp = "exact"
